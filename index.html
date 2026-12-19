@@ -190,7 +190,7 @@ footer p{font:600 22px 'Cormorant Garamond',Georgia,serif;margin:0}
   } else {
     const entries = [...document.querySelector('#catalogue-data').content.querySelectorAll('[data-src]')]
       .map(el => ({src:el.dataset.src,name:el.dataset.name,path:el.dataset.path}))
-      .filter(photo => photo.src && photo.name && photo.path && !photo.src.includes('{{'));
+      .filter(photo => photo.src && photo.name && photo.path);
     render(entries);
   }
 })();
