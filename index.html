@@ -7,93 +7,192 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Explore the saree collection at Sri Durga Collections.">
 <title>Sri Durga Collections | Saree Catalogue</title>
-<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-.hero-image { background: linear-gradient(125deg,#782431,#4e2527 48%,#9b7441); }
-.gallery { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
-.gallery .photo { width:100%; aspect-ratio:4/5; background:#f5f1eb; border-radius:4px; }
-.gallery .photo img { object-fit:contain; }
-.gallery-empty { grid-column:1/-1; text-align:center; padding:36px 16px; color:#786b63; }
-@media(max-width:800px) { .gallery { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; } }
-@media(max-width:600px) { .gallery { gap:8px; } .gallery .photo { aspect-ratio:3/4; } }
+:root{--wine:#641e31;--wine-dark:#401222;--gold:#b18a50;--cream:#faf6ef;--ink:#30241e;--line:#e7dbcc}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:var(--cream);font-family:Montserrat,Arial,sans-serif}
+button,a,input{font:inherit}
+a{color:inherit}
+img{display:block;max-width:100%}
+header{background:#fffdf9;border-bottom:1px solid var(--line)}
+.nav{max-width:1320px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:14px 28px;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--wine)}
+.logo{width:64px;aspect-ratio:1;border-radius:50%;object-fit:cover;background:white;border:1px solid #dfccae;flex-shrink:0}
+.brand-name{font:600 21px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.035em}
+.brand-name small{display:block;font:600 9px/1.4 Montserrat,Arial,sans-serif;letter-spacing:.26em;margin-top:5px}
+.nav-link{font-size:11px;letter-spacing:.15em;font-weight:600;text-decoration:none;white-space:nowrap}
+.hero{max-width:1320px;margin:26px auto 0;padding:0 28px}
+.hero-inner{display:grid;grid-template-columns:minmax(260px,0.86fr) minmax(0,1.45fr);align-items:center;gap:28px;background:linear-gradient(135deg,var(--wine-dark),var(--wine) 72%,#813d40);border:1px solid #a36e52;padding:38px 32px;overflow:hidden;min-height:415px;color:#fff9ee}
+.hero-copy{text-align:center;padding:12px 0}
+.hero-logo{width:108px;height:108px;margin:0 auto 18px;border-radius:50%;object-fit:cover;border:3px solid #d9b577;background:#fff}
+.hero-copy h1{font:500 clamp(39px,4.4vw,66px)/.95 'Cormorant Garamond',Georgia,serif;letter-spacing:-.02em;margin:0 0 14px}
+.hero-copy p{font-size:13px;line-height:1.7;color:#f0dbc7;margin:0 auto 24px;max-width:280px}
+.hero-link{display:inline-flex;justify-content:center;align-items:center;min-height:44px;background:#f5e4c9;color:#552032;padding:12px 22px;text-decoration:none;font-size:11px;font-weight:700;letter-spacing:.10em}
+.hero-link:hover{background:#fff2d8}
+.hero-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:center}
+.hero-photos:empty{display:none}
+.hero-inner:has(.hero-photos:empty){grid-template-columns:1fr}
+.hero-photo{aspect-ratio:3/4;width:100%;object-fit:contain;background:#f7efe5;border:2px solid #e4c99d;box-shadow:0 10px 24px #260a1d55;border-radius:3px}
+.hero-photo:nth-child(2){transform:translateY(-10px)}
+.collection{max-width:1200px;margin:0 auto;padding:55px 28px 65px}
+.collection-heading{text-align:center;margin-bottom:28px}
+.collection-heading h2{font:500 clamp(36px,5vw,53px)/1.1 'Cormorant Garamond',Georgia,serif;margin:0 0 10px;color:var(--wine)}
+.collection-heading p{font-size:12px;color:#76655c;margin:0;line-height:1.6}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.photo{display:block;border:1px solid var(--line);padding:0;border-radius:4px;overflow:hidden;background:#fff;cursor:zoom-in;aspect-ratio:4/5}
+.photo img{width:100%;height:100%;object-fit:contain;transition:transform .3s}
+.photo:hover img{transform:scale(1.025)}
+.photo:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.gallery-empty{grid-column:1/-1;text-align:center;color:#76655c;padding:30px 12px}
+.local-preview{max-width:480px;margin:20px auto;padding:15px;border:1px dashed var(--gold);text-align:center}
+.local-preview p{font-size:12px;line-height:1.5;margin:0 0 10px}
+.local-preview input{max-width:100%;font-size:12px}
+footer{text-align:center;padding:38px 20px;border-top:1px solid var(--line);color:var(--wine);background:#f4ecdf}
+footer .logo{margin:0 auto 12px;width:78px}
+footer p{font:600 22px 'Cormorant Garamond',Georgia,serif;margin:0}
+.viewer{border:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;background:#191313f5;color:#fff}
+.viewer[open]{display:flex;align-items:center;justify-content:center}
+.viewer::backdrop{background:#140e0ef2}
+.viewer figure{margin:0;max-width:82vw;text-align:center}
+.viewer figure img{margin:auto;max-width:82vw;max-height:84dvh;object-fit:contain}
+.viewer figcaption{font-size:12px;line-height:1.5;color:#eadfd3;margin-top:12px;overflow-wrap:anywhere}
+.viewer button{border:0;background:#3a26269e;color:#fff;min-width:44px;min-height:44px;font:34px Georgia,serif;cursor:pointer;border-radius:50%}
+.viewer button[hidden]{display:none}
+.close{position:absolute;right:16px;top:16px}.previous,.next{position:absolute;top:46%}.previous{left:10px}.next{right:10px}
+@media(max-width:850px){.hero-inner{grid-template-columns:1fr;padding:28px;gap:20px}.hero-copy{padding:0}.hero-logo{width:84px;height:84px;margin-bottom:12px}.hero-photos{max-width:600px;margin:auto}.hero-inner{min-height:auto}.hero-photo:nth-child(2){transform:none}.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+@media(max-width:520px){.nav{padding:10px 15px;gap:8px}.logo{width:50px}.brand{gap:8px}.brand-name{font-size:18px}.nav-link{font-size:9px;letter-spacing:.05em}.hero{margin-top:12px;padding:0 12px}.hero-inner{padding:24px 12px 14px;gap:18px}.hero-copy p{margin-bottom:18px}.hero-photos{gap:6px}.hero-photo{border-width:1px}.collection{padding:38px 12px 45px}.gallery{gap:8px}.photo{aspect-ratio:3/4}.viewer figure,.viewer figure img{max-width:88vw}}
 </style>
 </head>
 <body>
-<header class="header">
-  <a href="#top" class="brand"><img src="sdc-logo.jpg" alt="Sri Durga Collections logo"><span>SRI DURGA <small>COLLECTIONS</small></span></a>
-  <a href="#collection" class="nav-link">THE COLLECTION</a>
-</header>
+<header><nav class="nav" aria-label="Main navigation"><a class="brand" href="#top"><img class="logo" src="sdc-logo.jpg" alt="Sri Durga Collections"><span class="brand-name">Sri Durga<small>COLLECTIONS</small></span></a><a class="nav-link" href="#collection">THE COLLECTION</a></nav></header>
 <main id="top">
-<section class="hero">
-  <div class="hero-image" aria-hidden="true"></div>
-  <div class="hero-shade"></div>
-  <div class="hero-content"><p class="eyebrow">SRI DURGA COLLECTIONS</p><h1>Beautiful sarees,<br><em>beautiful moments.</em></h1><p>Explore our collection, one detail at a time.</p><a class="hero-link" href="#collection">EXPLORE THE COLLECTION <span>↓</span></a></div>
-</section>
-<section id="collection" class="collection">
-  <div class="section-heading"><h2>Our Saree Collection</h2><p>Select any photo to view it larger.</p><div class="ornament">✦</div></div>
-  <div class="gallery" id="gallery">
-    {%- assign allowed = '.jpg,.jpeg,.png,.webp,.gif,.avif,.bmp' | split: ',' -%}
-    {%- assign files = site.static_files | sort: 'path' -%}
-    {%- assign image_count = 0 -%}
-    {%- for file in files -%}
-      {%- assign prefix = file.path | slice: 0, 11 -%}
-      {%- assign extension = file.extname | downcase -%}
-      {%- if prefix == '/catalogue/' and allowed contains extension -%}
-        {%- assign parts = file.path | remove_first: '/' | split: '/' -%}
-        {%- capture image_url -%}
-          {%- for part in parts -%}
-            {{- part | url_encode | replace: '+', '%20' -}}{%- unless forloop.last -%}/{%- endunless -%}
-          {%- endfor -%}
-        {%- endcapture -%}
-        {%- assign image_count = image_count | plus: 1 -%}
-        <button class="photo" type="button" aria-label="View catalogue photo {{ image_count }}">
-          <img src="{{ image_url | escape }}" alt="Catalogue photo {{ image_count }}" loading="lazy" decoding="async">
-        </button>
-      {%- endif -%}
-    {%- endfor -%}
-    {%- if image_count == 0 -%}
-      <p class="gallery-empty">New catalogue photos will appear here soon.</p>
-    {%- endif -%}
-  </div>
-  {% if image_count > 0 %}<p class="gallery-note">{{ image_count }} catalogue photos</p>{% endif %}
-</section>
-</main>
-<footer><img src="sdc-logo.jpg" alt=""><p>SRI DURGA COLLECTIONS</p><small>Made for the moments that matter.</small></footer>
-<dialog class="viewer" aria-label="Photo viewer">
-  <button class="close" aria-label="Close photo viewer">×</button>
-  <button class="previous" aria-label="Previous photo">‹</button>
-  <figure><img alt=""><figcaption></figcaption></figure>
-  <button class="next" aria-label="Next photo">›</button>
-</dialog>
+<section class="hero" aria-label="Sri Durga Collections banner"><div class="hero-inner">
+<div class="hero-copy"><img class="hero-logo" src="sdc-logo.jpg" alt="Sri Durga Collections logo"><h1>Beautiful sarees,<br>beautiful moments.</h1><p>Explore our saree collection.</p><a class="hero-link" href="#collection">VIEW COLLECTION</a></div>
+<div class="hero-photos" id="hero-photos" aria-label="Featured sarees"></div>
+</div></section>
+<section class="collection" id="collection">
+<div class="collection-heading"><h2>Our Saree Collection</h2><p id="gallery-count" aria-live="polite">Select any photo to view it larger.</p></div>
+<div id="local-preview" class="local-preview" hidden><p>Local preview: select your catalogue folder to see its photos.</p><input id="folder-input" type="file" webkitdirectory multiple aria-label="Select catalogue folder"></div>
+<div id="gallery" class="gallery"></div>
+<noscript><p class="gallery-empty">Please enable JavaScript to view the catalogue.</p></noscript>
+</section></main>
+<footer><img class="logo" src="sdc-logo.jpg" alt=""><p>Sri Durga Collections</p></footer>
+<dialog class="viewer" aria-label="Photo viewer"><button class="close" aria-label="Close photo viewer">×</button><button class="previous" aria-label="Previous photo">‹</button><figure><img alt=""><figcaption></figcaption></figure><button class="next" aria-label="Next photo">›</button></dialog>
+<template id="catalogue-data">
+{%- assign allowed = '.jpg,.jpeg,.png,.webp,.gif,.avif,.bmp' | split: ',' -%}
+{%- for file in site.static_files -%}
+  {%- assign prefix = file.path | slice: 0, 11 -%}
+  {%- assign extension = file.extname | downcase -%}
+  {%- if prefix == '/catalogue/' and allowed contains extension -%}
+    {%- assign parts = file.path | remove_first: '/' | split: '/' -%}
+    {%- capture image_url -%}
+      {%- for part in parts -%}
+        {{- part | url_encode | replace: '+', '%20' -}}{%- unless forloop.last -%}/{%- endunless -%}
+      {%- endfor -%}
+    {%- endcapture -%}
+    <i data-src="{{ image_url | escape }}" data-name="{{ file.name | escape }}" data-path="{{ file.path | escape }}"></i>
+  {%- endif -%}
+{%- endfor -%}
+</template>
 <script>
 (() => {
-  const buttons = Array.from(document.querySelectorAll('#gallery .photo'));
+  'use strict';
+  const gallery = document.querySelector('#gallery');
+  const hero = document.querySelector('#hero-photos');
+  const count = document.querySelector('#gallery-count');
   const viewer = document.querySelector('.viewer');
-  const image = viewer.querySelector('img');
+  const image = viewer.querySelector('figure img');
   const caption = viewer.querySelector('figcaption');
-  let current = 0;
-  function show(index) {
-    if (!buttons.length) return;
-    current = (index + buttons.length) % buttons.length;
-    const selected = buttons[current].querySelector('img');
-    image.src = selected.src;
-    image.alt = selected.alt;
-    caption.textContent = (current + 1) + ' / ' + buttons.length;
+  const previous = viewer.querySelector('.previous');
+  const next = viewer.querySelector('.next');
+  const collator = new Intl.Collator('en', { numeric: true, sensitivity: 'base' });
+  let photos = [], current = 0, localUrls = [];
+  function comparePhotos(a,b) {
+    return collator.compare(a.path,b.path) || (a.path < b.path ? -1 : a.path > b.path ? 1 : 0);
   }
-  buttons.forEach((button,index) =>
-    button.addEventListener('click', () => { show(index); viewer.showModal(); })
-  );
-  viewer.querySelector('.close').addEventListener('click', () => viewer.close());
-  viewer.querySelector('.previous').addEventListener('click', () => show(current-1));
-  viewer.querySelector('.next').addEventListener('click', () => show(current+1));
-  viewer.addEventListener('click', event => { if (event.target === viewer) viewer.close(); });
-  document.addEventListener('keydown', event => {
+  function featuredPhotos(items) {
+    const groups = new Map();
+    for (const photo of items) {
+      const group = (photo.name.match(/^[a-z]+(?=-?\d)/i) || [photo.name])[0].toUpperCase();
+      if (!groups.has(group)) groups.set(group,photo);
+    }
+    const candidates = groups.size >= 3 ? [...groups.values()] : items;
+    const n = Math.min(3,candidates.length);
+    return Array.from({length:n}, (_,i) => candidates[n===1 ? 0 : Math.round(i*(candidates.length-1)/(n-1))]);
+  }
+  function show(index) {
+    if (!photos.length) return;
+    current = (index + photos.length) % photos.length;
+    image.src = photos[current].src;
+    image.alt = photos[current].name;
+    caption.textContent = photos[current].name.replace(/\.[^.]+$/, '') + ' · ' + (current + 1) + ' / ' + photos.length;
+  }
+  function makeImage(photo, featured) {
+    const img = document.createElement('img');
+    img.src = photo.src;
+    img.alt = photo.name.replace(/\.[^.]+$/, '');
+    img.decoding = 'async';
+    img.loading = featured ? 'eager' : 'lazy';
+    return img;
+  }
+  function render(items) {
+    if (viewer.open) viewer.close();
+    photos = [...items].sort(comparePhotos);
+    gallery.replaceChildren();
+    hero.replaceChildren();
+    for (const photo of featuredPhotos(photos)) {
+      const img = makeImage(photo,true);
+      img.className = 'hero-photo';
+      hero.append(img);
+    }
+    const fragment = document.createDocumentFragment();
+    photos.forEach((photo,index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'photo';
+      button.setAttribute('aria-label','View ' + photo.name);
+      button.append(makeImage(photo,false));
+      button.addEventListener('click',() => { show(index); viewer.showModal(); });
+      fragment.append(button);
+    });
+    gallery.append(fragment);
+    count.textContent = photos.length ? photos.length + ' catalogue photos · Tap any photo to enlarge' : 'New catalogue photos will appear here soon.';
+    previous.hidden = next.hidden = photos.length < 2;
+  }
+  viewer.querySelector('.close').addEventListener('click',() => viewer.close());
+  previous.addEventListener('click',() => show(current-1));
+  next.addEventListener('click',() => show(current+1));
+  viewer.addEventListener('click',e => { if(e.target===viewer) viewer.close(); });
+  document.addEventListener('keydown',e => {
     if (!viewer.open) return;
-    if (event.key === 'ArrowLeft') { event.preventDefault(); show(current-1); }
-    if (event.key === 'ArrowRight') { event.preventDefault(); show(current+1); }
+    if (e.key==='ArrowLeft') { e.preventDefault(); show(current-1); }
+    if (e.key==='ArrowRight') { e.preventDefault(); show(current+1); }
   });
-  viewer.querySelector('.previous').hidden = buttons.length < 2;
-  viewer.querySelector('.next').hidden = buttons.length < 2;
+  const local = location.protocol === 'file:';
+  if (local) {
+    document.querySelector('#local-preview').hidden = false;
+    document.querySelector('#folder-input').addEventListener('change',e => {
+      const files = Array.from(e.target.files).filter(f => /\.(jpe?g|png|webp|gif|avif|bmp)$/i.test(f.name));
+      const oldUrls = localUrls;
+      localUrls = [];
+      const entries = files.map(f => {
+        const src = URL.createObjectURL(f); localUrls.push(src);
+        return {src, name:f.name, path:f.webkitRelativePath || f.name};
+      });
+      render(entries);
+      oldUrls.forEach(URL.revokeObjectURL);
+    });
+    render([]);
+  } else {
+    const entries = [...document.querySelector('#catalogue-data').content.querySelectorAll('[data-src]')]
+      .map(el => ({src:el.dataset.src,name:el.dataset.name,path:el.dataset.path}))
+      .filter(photo => photo.src && photo.name && photo.path && !photo.src.includes('{{'));
+    render(entries);
+  }
 })();
 </script>
 </body>
