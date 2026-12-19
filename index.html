@@ -1,17 +1,100 @@
+---
+---
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Explore the saree collection at Sri Durga Collections.">
 <title>Sri Durga Collections | Saree Catalogue</title>
 <link rel="stylesheet" href="style.css">
-<script src="script.js" defer></script>
+<style>
+.hero-image { background: linear-gradient(125deg,#782431,#4e2527 48%,#9b7441); }
+.gallery { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
+.gallery .photo { width:100%; aspect-ratio:4/5; background:#f5f1eb; border-radius:4px; }
+.gallery .photo img { object-fit:contain; }
+.gallery-empty { grid-column:1/-1; text-align:center; padding:36px 16px; color:#786b63; }
+@media(max-width:800px) { .gallery { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; } }
+@media(max-width:600px) { .gallery { gap:8px; } .gallery .photo { aspect-ratio:3/4; } }
+</style>
 </head>
 <body>
-<header class="header"><a href="#top" class="brand"><img src="assets/sdc-logo.jpg" alt="Sri Durga Collections logo"><span>SRI DURGA <small>COLLECTIONS</small></span></a><a href="#collection" class="nav-link">THE COLLECTION</a></header>
+<header class="header">
+  <a href="#top" class="brand"><img src="sdc-logo.jpg" alt="Sri Durga Collections logo"><span>SRI DURGA <small>COLLECTIONS</small></span></a>
+  <a href="#collection" class="nav-link">THE COLLECTION</a>
+</header>
 <main id="top">
-<section class="hero"><div class="hero-image" role="img" aria-label="A selection of colourful sarees"></div><div class="hero-shade"></div><div class="hero-content"><p class="eyebrow">SRI DURGA COLLECTIONS</p><h1>Beautiful sarees,<br><em>beautiful moments.</em></h1><p>Explore our collection, one detail at a time.</p><a class="hero-link" href="#collection">EXPLORE THE COLLECTION <span>↓</span></a></div></section>
-<section id="collection" class="collection"><div class="section-heading"><p class="eyebrow">A LITTLE SOMETHING SPECIAL</p><h2>Our Saree Collection</h2><p>Each saree is shown with its catalogue poster and original photo side by side.</p><div class="ornament">✦</div></div><div class="gallery" id="gallery"></div><p class="gallery-note">Select an image to view it larger.</p></section>
-</main><footer><img src="assets/sdc-logo.jpg" alt=""><p>SRI DURGA COLLECTIONS</p><small>Made for the moments that matter.</small></footer>
-<dialog class="viewer" aria-label="Photo viewer"><button class="close" aria-label="Close photo viewer">×</button><button class="previous" aria-label="Previous photo">‹</button><figure><img src="" alt=""><figcaption></figcaption></figure><button class="next" aria-label="Next photo">›</button></dialog>
-</body></html>
+<section class="hero">
+  <div class="hero-image" aria-hidden="true"></div>
+  <div class="hero-shade"></div>
+  <div class="hero-content"><p class="eyebrow">SRI DURGA COLLECTIONS</p><h1>Beautiful sarees,<br><em>beautiful moments.</em></h1><p>Explore our collection, one detail at a time.</p><a class="hero-link" href="#collection">EXPLORE THE COLLECTION <span>↓</span></a></div>
+</section>
+<section id="collection" class="collection">
+  <div class="section-heading"><h2>Our Saree Collection</h2><p>Select any photo to view it larger.</p><div class="ornament">✦</div></div>
+  <div class="gallery" id="gallery">
+    {%- assign allowed = '.jpg,.jpeg,.png,.webp,.gif,.avif,.bmp' | split: ',' -%}
+    {%- assign files = site.static_files | sort: 'path' -%}
+    {%- assign image_count = 0 -%}
+    {%- for file in files -%}
+      {%- assign prefix = file.path | slice: 0, 11 -%}
+      {%- assign extension = file.extname | downcase -%}
+      {%- if prefix == '/catalogue/' and allowed contains extension -%}
+        {%- assign parts = file.path | remove_first: '/' | split: '/' -%}
+        {%- capture image_url -%}
+          {%- for part in parts -%}
+            {{- part | url_encode | replace: '+', '%20' -}}{%- unless forloop.last -%}/{%- endunless -%}
+          {%- endfor -%}
+        {%- endcapture -%}
+        {%- assign image_count = image_count | plus: 1 -%}
+        <button class="photo" type="button" aria-label="View catalogue photo {{ image_count }}">
+          <img src="{{ image_url | escape }}" alt="Catalogue photo {{ image_count }}" loading="lazy" decoding="async">
+        </button>
+      {%- endif -%}
+    {%- endfor -%}
+    {%- if image_count == 0 -%}
+      <p class="gallery-empty">New catalogue photos will appear here soon.</p>
+    {%- endif -%}
+  </div>
+  {% if image_count > 0 %}<p class="gallery-note">{{ image_count }} catalogue photos</p>{% endif %}
+</section>
+</main>
+<footer><img src="sdc-logo.jpg" alt=""><p>SRI DURGA COLLECTIONS</p><small>Made for the moments that matter.</small></footer>
+<dialog class="viewer" aria-label="Photo viewer">
+  <button class="close" aria-label="Close photo viewer">×</button>
+  <button class="previous" aria-label="Previous photo">‹</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="next" aria-label="Next photo">›</button>
+</dialog>
+<script>
+(() => {
+  const buttons = Array.from(document.querySelectorAll('#gallery .photo'));
+  const viewer = document.querySelector('.viewer');
+  const image = viewer.querySelector('img');
+  const caption = viewer.querySelector('figcaption');
+  let current = 0;
+  function show(index) {
+    if (!buttons.length) return;
+    current = (index + buttons.length) % buttons.length;
+    const selected = buttons[current].querySelector('img');
+    image.src = selected.src;
+    image.alt = selected.alt;
+    caption.textContent = (current + 1) + ' / ' + buttons.length;
+  }
+  buttons.forEach((button,index) =>
+    button.addEventListener('click', () => { show(index); viewer.showModal(); })
+  );
+  viewer.querySelector('.close').addEventListener('click', () => viewer.close());
+  viewer.querySelector('.previous').addEventListener('click', () => show(current-1));
+  viewer.querySelector('.next').addEventListener('click', () => show(current+1));
+  viewer.addEventListener('click', event => { if (event.target === viewer) viewer.close(); });
+  document.addEventListener('keydown', event => {
+    if (!viewer.open) return;
+    if (event.key === 'ArrowLeft') { event.preventDefault(); show(current-1); }
+    if (event.key === 'ArrowRight') { event.preventDefault(); show(current+1); }
+  });
+  viewer.querySelector('.previous').hidden = buttons.length < 2;
+  viewer.querySelector('.next').hidden = buttons.length < 2;
+})();
+</script>
+</body>
+</html>
