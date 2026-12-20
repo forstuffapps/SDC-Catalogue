@@ -1,0 +1,3 @@
+# Add one sold saree code per line. Lines starting with # are ignored.
+# Example (replace with an actual sold code and remove the #):
+# SDC001
