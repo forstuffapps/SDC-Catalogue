@@ -37,8 +37,12 @@ header{background:#fffdf9;border-bottom:1px solid var(--line)}
 .collection-heading{text-align:center;margin-bottom:28px}
 .collection-heading h2{font:500 clamp(36px,5vw,53px)/1.1 'Cormorant Garamond',Georgia,serif;margin:0 0 10px;color:var(--wine)}
 .collection-heading p{font-size:12px;color:#76655c;margin:0;line-height:1.6}
-.sold-counter{display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:6px;margin:20px auto 0;padding:14px 20px;width:fit-content;max-width:100%;background:#fffdf9;border:1px solid #dfccae;border-radius:6px;color:var(--wine);font-size:13px;font-weight:600;line-height:1.5}
-.sold-counter strong{font:600 34px/1 'Cormorant Garamond',Georgia,serif;font-variant-numeric:tabular-nums;color:var(--wine)}
+.sold-counter{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:11px;margin:20px auto 0;padding:18px 24px;width:fit-content;max-width:100%;background:#fffdf9;border:1px solid #dfccae;border-radius:8px;color:var(--wine);font-size:13px;font-weight:600;line-height:1.5}
+.sold-ring{--sold-progress:0%;width:126px;height:126px;padding:9px;display:grid;place-items:center;border-radius:50%;background:conic-gradient(var(--wine) 0%,var(--gold) var(--sold-progress),#ecdfce var(--sold-progress),#ecdfce 100%);box-shadow:0 3px 14px #641e3112}
+.sold-ring-center{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:#fffdf9;border-radius:50%}
+.sold-counter strong{font:600 42px/1 'Cormorant Garamond',Georgia,serif;font-variant-numeric:tabular-nums;color:var(--wine)}
+.sold-ring-total{font-size:11px;color:#76655c;font-weight:500}
+.sold-message{text-align:center;font-size:13px}
 .sold-counter[hidden]{display:none}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
@@ -75,7 +79,7 @@ footer p{font:600 22px 'Cormorant Garamond',Georgia,serif;margin:0}
 </div></section>
 <section class="collection" id="collection">
 <div class="collection-heading"><h2>Our Saree Collection</h2><p id="gallery-count" aria-live="polite">Select any photo to view it larger.</p>
-<div class="sold-counter" id="sold-counter" hidden><strong id="sold-count" aria-hidden="true">0</strong><span id="sold-message" aria-hidden="true">items sold and we are still counting.</span><span id="sold-status" class="sr-only" role="status"></span></div></div>
+<div class="sold-counter" id="sold-counter" hidden><div class="sold-ring" id="sold-ring" aria-hidden="true"><div class="sold-ring-center"><strong id="sold-count">0</strong><span class="sold-ring-total" id="sold-ring-total"></span></div></div><span class="sold-message" id="sold-message" aria-hidden="true">0 items sold and we are still counting.</span><span id="sold-status" class="sr-only" role="status"></span></div></div>
 <div id="local-preview" class="local-preview" hidden><p>Local preview: select your catalogue folder to see its photos.</p><input id="folder-input" type="file" webkitdirectory multiple aria-label="Select catalogue folder"></div>
 <div id="gallery" class="gallery"></div>
 <noscript><p class="gallery-empty">Please enable JavaScript to view the catalogue.</p></noscript>
@@ -104,6 +108,8 @@ footer p{font:600 22px 'Cormorant Garamond',Georgia,serif;margin:0}
   const gallery = document.querySelector('#gallery');
   const count = document.querySelector('#gallery-count');
   const soldCounter = document.querySelector('#sold-counter');
+  const soldRing = document.querySelector('#sold-ring');
+  const soldRingTotal = document.querySelector('#sold-ring-total');
   const soldCount = document.querySelector('#sold-count');
   const soldMessage = document.querySelector('#sold-message');
   const soldStatus = document.querySelector('#sold-status');
@@ -119,26 +125,32 @@ footer p{font:600 22px 'Cormorant Garamond',Georgia,serif;margin:0}
   function isSold(name) {
     return /(?:^|[^a-z])sold(?:$|[^a-z])/i.test(name.replace(/\.[^.]+$/, ''));
   }
-  function animateSoldCounter(total, hasPhotos) {
+  function animateSoldCounter(total, catalogueTotal) {
     if (counterFrame !== null) cancelAnimationFrame(counterFrame);
     counterFrame = null;
-    soldCounter.hidden = !hasPhotos;
-    const message = (total === 1 ? 'item' : 'items') + ' sold and we are still counting.';
-    soldMessage.textContent = message;
-    soldStatus.textContent = hasPhotos ? total + ' ' + message : '';
-    soldCount.textContent = '0';
-    if (!hasPhotos || total === 0) return;
+    soldCounter.hidden = catalogueTotal === 0;
+    const message = n => n + ' ' + (n === 1 ? 'item' : 'items') + ' sold and we are still counting.';
+    soldRingTotal.textContent = 'of ' + catalogueTotal;
+    soldStatus.textContent = catalogueTotal ? total + ' of ' + catalogueTotal + ' catalogue photos sold and we are still counting.' : '';
+    const update = fraction => {
+      const displayed = Math.floor(total * fraction);
+      soldCount.textContent = String(displayed);
+      soldMessage.textContent = message(displayed);
+      soldRing.style.setProperty('--sold-progress', (catalogueTotal ? 100 * total / catalogueTotal * fraction : 0) + '%');
+    };
+    update(0);
+    if (!catalogueTotal || total === 0) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      soldCount.textContent = String(total);
+      update(1);
       return;
     }
     const started = performance.now();
     const duration = 1600;
     const tick = now => {
       const progress = Math.min(1, Math.max(0, (now - started) / duration));
-      soldCount.textContent = String(Math.floor(total * (1 - Math.pow(1 - progress, 3))));
+      update(1 - Math.pow(1 - progress, 3));
       if (progress < 1) counterFrame = requestAnimationFrame(tick);
-      else { soldCount.textContent = String(total); counterFrame = null; }
+      else { update(1); counterFrame = null; }
     };
     counterFrame = requestAnimationFrame(tick);
   }
@@ -183,7 +195,7 @@ footer p{font:600 22px 'Cormorant Garamond',Georgia,serif;margin:0}
     });
     gallery.append(fragment);
     count.textContent = photos.length ? photos.length + ' catalogue photos · Tap any photo to enlarge' : 'New catalogue photos will appear here soon.';
-    animateSoldCounter(photos.filter(photo => photo.sold).length, photos.length > 0);
+    animateSoldCounter(photos.filter(photo => photo.sold).length, photos.length);
     previous.hidden = next.hidden = photos.length < 2;
   }
   viewer.querySelector('.close').addEventListener('click',() => viewer.close());
