@@ -49,6 +49,7 @@ header{background:#fffdf9;border-bottom:1px solid var(--line)}
 .photo{position:relative;display:block;border:1px solid var(--line);padding:0;border-radius:4px;overflow:hidden;background:#fff;cursor:zoom-in;aspect-ratio:4/5}
 .sold-badge{position:absolute;z-index:1;top:8px;right:8px;padding:6px 11px;border:1px solid #e3bc83;border-radius:4px;background:var(--wine);color:#fff9ee;font-size:clamp(10px,2.2vw,12px);font-weight:700;letter-spacing:.10em;line-height:1.2;box-shadow:0 2px 6px #40122240;pointer-events:none}
 .photo img{width:100%;height:100%;object-fit:contain;transition:transform .3s}
+.photo.is-sold img{opacity:.45}
 .photo:hover img{transform:scale(1.025)}
 .photo:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .gallery-empty{grid-column:1/-1;text-align:center;color:#76655c;padding:30px 12px}
@@ -231,7 +232,7 @@ footer p{font:600 22px 'Cormorant Garamond',Georgia,serif;margin:0}
     photos.forEach((photo,index) => {
       const button = document.createElement('button');
       button.type = 'button';
-      button.className = 'photo';
+      button.className = photo.sold ? 'photo is-sold' : 'photo';
       button.setAttribute('aria-label','View ' + photo.name + (photo.sold ? ' (sold)' : ''));
       button.append(makeImage(photo));
       if (photo.sold) {
