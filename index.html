@@ -119,6 +119,9 @@ footer p{font:600 22px 'Cormorant Garamond',Georgia,serif;margin:0}
   const previous = viewer.querySelector('.previous');
   const next = viewer.querySelector('.next');
   const collator = new Intl.Collator('en', { numeric: true, sensitivity: 'base' });
+  // Manual display totals; SOLD photo labels still use sold.txt and filenames.
+  const MANUAL_SOLD_COUNT = 56;
+  const MANUAL_TOTAL_COUNT = 201;
   let photos = [], current = 0, localUrls = [], counterFrame = null;
   let soldCodes = new Set(), localEntries = [], localSoldVersion = 0;
   // Detect SOLD as a separate word in the basename, regardless of case.
@@ -220,7 +223,6 @@ footer p{font:600 22px 'Cormorant Garamond',Georgia,serif;margin:0}
     if (viewer.open) viewer.close();
     const knownCodes = [...soldCodes].sort((a,b) => b.length - a.length);
     const keyed = items.map(photo => ({...photo, key:sareeKey(photo, knownCodes)}));
-    const allKeys = new Set(keyed.map(photo => photo.key));
     const soldKeys = new Set(keyed.filter(photo => isSold(photo.name) ||
       (photo.key.startsWith('code:') && soldCodes.has(photo.key.slice(5)))).map(photo => photo.key));
     photos = keyed.map(photo => ({...photo, sold:soldKeys.has(photo.key)})).sort(comparePhotos);
@@ -244,7 +246,7 @@ footer p{font:600 22px 'Cormorant Garamond',Georgia,serif;margin:0}
     });
     gallery.append(fragment);
     count.textContent = photos.length ? photos.length + ' catalogue photos · Tap any photo to enlarge' : 'New catalogue photos will appear here soon.';
-    animateSoldCounter(soldKeys.size, allKeys.size);
+    animateSoldCounter(MANUAL_SOLD_COUNT, MANUAL_TOTAL_COUNT);
     previous.hidden = next.hidden = photos.length < 2;
   }
   viewer.querySelector('.close').addEventListener('click',() => viewer.close());
